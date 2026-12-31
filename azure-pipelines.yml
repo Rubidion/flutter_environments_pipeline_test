@@ -30,3 +30,8 @@ steps:
     target: 'apk'
     projectDirectory: '.'
     entryPoint: 'lib/config/development.dart'
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish APK'
+  inputs:
+    targetPath: 'build/app/outputs/flutter-apk/app-release.apk'
+    artifact: 'apk-development'
