@@ -19,6 +19,12 @@ steps:
 - task: FlutterTest@0
   inputs:
     projectDirectory: '$(Build.SourcesDirectory)'
+- task: JavaToolInstaller@0
+  displayName: 'Use Java 17'
+  inputs:
+    versionSpec: '17'
+    jdkArchitectureOption: 'x64'
+    jdkSourceOption: 'PreInstalled'
 - task: FlutterBuild@0
   inputs:
     target: 'apk'
